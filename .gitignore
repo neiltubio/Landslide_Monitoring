@@ -1,0 +1,8 @@
+# Local uncommitted secrets
+config/secrets.php
+config/oauth.php
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log

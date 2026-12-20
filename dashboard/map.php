@@ -1,52 +1,68 @@
 <?php
 require_once "../auth/auth_check.php";
 require_once "../config/db.php";
+require_once "../includes/helpers.php";
 
 $node = isset($_GET['node']) ? (int)$_GET['node'] : 1;
 if ($node < 1 || $node > 3) $node = 1;
 
-$counts = $conn->query("SELECT COUNT(*) AS total FROM alert_history")->fetch_assoc();
-$unread_alerts = $counts['total'] ?? 0;
+$unread_alerts = sg_recent_alert_count($conn);
 $active_page   = 'map';
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sensor Map — SlopeGuard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0e6b6c">
+  <title>Sensor Map &middot; SlopeGuard</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/css/tokens.css" as="style">
+  <link rel="preload" href="../assets/css/style.css" as="style">
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="../assets/img/3d/brand/logo-mark-128.webp?v=<?= urlencode(SG_ICON_VERSION) ?> 1x, ../assets/img/3d/brand/logo-mark-256.webp?v=<?= urlencode(SG_ICON_VERSION) ?> 2x">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/icons.css">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <?= sg_render_risk_meta_script('../') ?>
+  <script src="../assets/js/icons.js" defer></script>
+  <script src="../assets/js/shell.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="../assets/js/map.js" defer></script>
 </head>
+
 <body>
 
-<?php require_once "_sidebar.php"; ?>
+  <?php require_once "_sidebar.php"; ?>
 
-<div class="main">
-  <header class="topbar">
-    <div class="topbar-left">
-      <h1>Sensor Map</h1>
-      <p>Real-time node locations &middot; <?= date('l, F j Y') ?></p>
-    </div>
-    <div class="topbar-right">
-      <div class="topbar-time">
-        <i class='bx bx-time-five'></i>
-        <span id="clock"><?= date('H:i:s') ?></span>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="topbar-hamburger" onclick="toggleSidebar()" aria-label="Open navigation menu" aria-expanded="false">
+          <?= icon('ui-menu', 20) ?>
+        </button>
+        <h1>Sensor Map</h1>
+        <p>Real-time node locations &middot; <?= date('l, F j Y') ?></p>
       </div>
-    </div>
-  </header>
+      <div class="topbar-right">
+        <div class="topbar-time" aria-label="Current local time">
+          <?= icon('ui-clock', 16) ?>
+          <span id="clock"><?= date('H:i:s') ?></span>
+        </div>
+        <?= sg_render_topbar_user() ?>
+      </div>
+    </header>
 
-  <div id="map"></div>
-</div>
+    <main id="map" aria-label="Interactive geospatial sensor map"></main>
+  </div>
 
-<script>
-setInterval(() => {
-  document.getElementById('clock').textContent = new Date().toTimeString().slice(0,8);
-}, 1000);
-</script>
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script src="../assets/js/map.js"></script>
 </body>
+
 </html>

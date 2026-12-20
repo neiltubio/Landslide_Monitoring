@@ -1,0 +1,141 @@
+/* ============================================================
+   SlopeGuard — Flat Light Engineering Design Tokens
+   ============================================================ */
+
+:root {
+  /* Primary Brand Teal (actions, navigation, active states) */
+  --t900: #091d1e;
+  --t800: #0d2a2b;
+  --t700: #0f3334;
+  --t600: #134a4b;
+  --t500: #0e6b6c;
+  --t400: #148586;
+  --t100: #d9ecec;
+  --t50:  #edf6f6;
+
+  --brand:       #0e6b6c;
+  --brand-hover: #0b5657;
+  --brand-dark:  #0d2a2b;
+  --brand-tint:  #e6f2f2;
+  --brand-border:#b9d8d8;
+  --login-panel: #087275;
+
+  /* Neutral Light Surfaces & Borders (Flat 1px borders, no glass) */
+  --bg:               #f4f6f7;
+  --surface:          #ffffff;
+  --surface2:         #f8fafa;
+  --surface-elevated: #ffffff;
+
+  --border:  #d4dede;
+  --border2: #e5ecec;
+
+  /* Typography Colors (WCAG AA compliant) */
+  --text:        #111c1d;
+  --text2:       #263d3f;
+  --muted:       #4b6466;
+  --muted-soft:  #597375;
+  --placeholder: #6b8486;
+
+  /* 4 Risk Status Colors — Used ONLY for status (Level 1..4 + Offline) */
+  --ok:             #166534;
+  --ok-accent:      #16a34a;
+  --ok-bg:          #dcfce7;
+  --ok-border:      #86efac;
+
+  --caution:        #854d0e;
+  --caution-accent: #ca8a04;
+  --caution-bg:     #fef9c3;
+  --caution-border: #fde047;
+
+  --warn:           #9a3412;
+  --warn-accent:    #ea580c;
+  --warn-bg:        #ffedd5;
+  --warn-border:    #fdba74;
+
+  --danger:         #991b1b;
+  --danger-accent:  #dc2626;
+  --danger-bg:      #fee2e2;
+  --danger-border:  #fca5a5;
+
+  --offline:        #374151;
+  --offline-accent: #6b7280;
+  --offline-bg:     #f3f4f6;
+  --offline-border: #d1d5db;
+
+  /* Chart Series Tokens (Flat solid colors, low-opacity solid fills) */
+  --chart-temp:    #dc2626;
+  --chart-temp-bg: rgba(220, 38, 38, 0.06);
+  --chart-hum:     #0284c7;
+  --chart-hum-bg:  rgba(2, 132, 199, 0.06);
+  --chart-rain:    #0e6b6c;
+  --chart-soil:    #134a4b;
+  --chart-soil-bg: rgba(19, 74, 75, 0.07);
+  --chart-grid:    #e5ecec;
+  --chart-tick:    #4b6466;
+  --chart-tip-bg:  #111c1d;
+  --chart-tip-txt: #ffffff;
+
+  /* Serial Monitor Terminal Tokens (Flat solid colors, no glow) */
+  --term-chrome:  #162425;
+  --term-toolbar: #1d2f30;
+  --term-bg:      #0f1a1b;
+  --term-bg2:     #121f20;
+  --term-border:  #294142;
+  --term-border2: #314b4c;
+  --term-text:    #d8e8e8;
+  --term-field:   #b8d4d4;
+  --term-recv:    #8fd0d0;
+  --term-muted:   #86abab;
+  --term-sep:     #3b595a;
+  --term-green:   #4ade80;
+  --term-yellow:  #facc15;
+  --term-amber:   #fb923c;
+  --term-red:     #f87171;
+  --term-blue:    #38bdf8;
+  --term-sys:     #7da2a2;
+
+  /* Typography */
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing Scale */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+
+  /* Radii */
+  --r-sm:   4px;
+  --r:      8px;
+  --r-lg:   12px;
+  --r-pill: 9999px;
+
+  /* Minimal Neutral Shadows (used sparingly) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow:    0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  /* Z-index Scale */
+  --z-base:         1;
+  --z-sticky:       50;
+  --z-map-pane:     200;
+  --z-map-overlay:  300;
+  --z-map-marker:   350;
+  --z-map-tooltip:  380;
+  --z-map-popup:    390;
+  --z-map-controls: 400;
+  --z-backdrop:     1000;
+  --z-sidebar:      1001;
+  --z-modal:        1100;
+
+  /* Motion */
+  --ease:   ease;
+  --t-fast: 150ms;
+  --t-med:  200ms;
+
+  color-scheme: light;
+}
