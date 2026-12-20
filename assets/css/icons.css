@@ -1,0 +1,106 @@
+/* SlopeGuard — Shared Icon & Brand Wordmark Styles (3D >=32px, Flat <32px) */
+.icon,
+.sg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: -0.15em;
+}
+
+.sg-icon--flat {
+  fill: none;
+  stroke: currentColor;
+}
+
+.sg-icon--3d img {
+  display: block;
+  object-fit: contain;
+}
+
+.icon {
+  width: 1.125em;
+  height: 1.125em;
+  fill: currentColor;
+}
+
+.icon-sm  { width: 16px; height: 16px; }
+.icon-md  { width: 20px; height: 20px; }
+.icon-lg  { width: 24px; height: 24px; }
+.icon-xl  { width: 32px; height: 32px; }
+.icon-2xl { width: 48px; height: 48px; }
+
+/* Reusable Wordmark Component */
+.sg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3, 12px);
+  text-decoration: none;
+  color: inherit;
+}
+
+.sg-brand--horizontal {
+  flex-direction: row;
+  align-items: center;
+}
+
+.sg-brand--stacked {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-2, 8px);
+}
+
+.sg-brand--icon-only .sg-brand__text {
+  display: none;
+}
+
+.sg-brand__mark,
+.sg-brand__mark img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.sg-brand--lg .sg-brand__mark,
+.sg-brand--lg .sg-brand__mark img {
+  width: 56px;
+  height: 56px;
+}
+
+.sg-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sg-brand__name {
+  font-family: var(--font-sans, 'DM Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: currentColor;
+}
+
+.sg-brand--lg .sg-brand__name {
+  font-size: 32px;
+  letter-spacing: -0.5px;
+}
+
+.sg-brand__tagline {
+  font-family: var(--font-sans, 'DM Sans', sans-serif);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t400, #0e9fa0);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.sg-brand--lg .sg-brand__tagline {
+  font-size: 12px;
+  margin-top: 4px;
+}
